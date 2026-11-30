@@ -39,24 +39,215 @@
     </header>
     <main>
       <section class="page-hero page-hero-secondary container">
-        <p class="eyebrow">Blog</p>
-        <h1>ブログ</h1>
-        <!-- <p class="lead">DB設計から自作予定</p> -->
+        <p class="eyebrow">ブログ</p>
+        <h1>Blog</h1>
+        <p class="lead">
+          開発中の沼りポイント、試行錯誤したこと、解決策などの記録です。
+        </p>
       </section>
 
-      <section class="section content-section">
-        <div class="container door-card">
-          <span class="door-symbol" aria-hidden="true">✳</span>
-          <p class="eyebrow">Read My Blog</p>
-          <p>
-            開発中の沼りポイント、理解に苦しんだこと、解決策などの備忘録です。
-          </p>
+      <!-- 1. ピックアップ記事（1件：タイトル＋記事丸ごと） -->
+      <section class="section content-section blog-pickup-section">
+        <div class="container">
+          <div class="blog-section-head">
+            <p class="eyebrow">Pickup Article</p>
+            <h2 class="blog-section-title">ピックアップ記事</h2>
+          </div>
+
+          <!-- ▼ ピックアップ記事 1件（タイトルと本文を丸ごと転記） -->
+          <article class="blog-pickup-article">
+            <div class="blog-meta">
+              <span class="blog-badge-new">PICKUP</span>
+              <span class="blog-tag tag-dev">開発メモ</span>
+              <time class="blog-date" datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3 class="blog-pickup-title">
+              コードを書く前に知っておきたい「開発の裏方さんたち」
+            </h3>
+
+            <div class="blog-pickup-body">
+              <blockquote class="blog-quote">
+                コードは書けるのに、開発環境を整えていると、.venvやnode_modulesなど見慣れないフォルダが現れ……ターミナルにWarning（警告）が表示され……手が止まってしまう……
+              </blockquote>
+
+              <p>
+                今はAIがいるから、そんな事は気にせず、どんどん進めてしまう！？<br />
+                でも、「いざ実務に入ったときに通用しないかも……」と不安になりませんか？
+              </p>
+
+              <p>
+                開発環境に登場する言語やライブラリ、コマンドを、レストランの厨房に例えて整理してみます。
+              </p>
+
+              <h4>1. Python（パイソン）＝ 調理人（シェフ）</h4>
+              <p>
+                レシピ（コード）を読み取り、料理を作る主役の調理人です。基本的な作業はひとりでこなせますが、複雑な仕事を効率よく進めるには専門の道具があると便利です。
+              </p>
+
+              <h4>2. pandas や Streamlit ＝ 調理器具・提供の道具</h4>
+              <p>
+                特定の作業を助けるライブラリは、プロ仕様の道具に例えられます。
+              </p>
+              <ul>
+                <li>
+                  <strong>pandas（パンダス）：</strong
+                  >大量のデータを切り分けたり並べ替えたりする、フードプロセッサーのような道具。
+                </li>
+                <li>
+                  <strong>Streamlit（ストリームリット）：</strong
+                  >料理（データや結果）をWeb画面にしてお客さんに届けるショーケースのような道具。
+                </li>
+              </ul>
+
+              <h4>3. pip（ピップ）＝ 道具を用意する「仕入れ係」</h4>
+              <p>
+                使いたい道具を取り寄せて、厨房に揃えてくれる係です。pip install
+                pandas と頼むと、pandas が使えるようになります。
+              </p>
+
+              <p>
+                表にすると、シェフや調理道具だけでなく、道具を管理するファイルや、実際に道具を置く環境との関係も見えてきます。
+              </p>
+
+              <div class="blog-table-wrap">
+                <table class="blog-table">
+                  <thead>
+                    <tr>
+                      <th>シェフ（言語）</th>
+                      <th>調理道具（ライブラリ）</th>
+                      <th>仕入れ役</th>
+                      <th>道具リスト</th>
+                      <th>道具置き場</th>
+                      <th>道具の相棒</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span class="blog-lang-badge lang-js">JavaScript</span>
+                      </td>
+                      <td><code>React</code>（画面を作る道具）</td>
+                      <td><code>npm</code></td>
+                      <td><code>package.json</code></td>
+                      <td><code>node_modules</code></td>
+                      <td><code>React DOM</code>（Reacの相棒）</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="blog-lang-badge lang-py">Python</span>
+                      </td>
+                      <td>
+                        <code>pandas</code>（データ加工）<br />
+                        <code>Streamlit</code>（画面作成）
+                      </td>
+                      <td><code>pip</code></td>
+                      <td><code>requirements.txt</code></td>
+                      <td><code>.venv</code>（仮想環境）</td>
+                      <td><code>NumPy</code>（pandasの相棒）</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                <code>package.json</code
+                >や<code>requirements.txt</code>は必要な道具を書き留めるリスト、<code>node_modules</code>や<code>.venv</code>は道具を置いておく場所や厨房のような環境です。
+              </p>
+
+              <h4>道具同士の相性「依存関係」も仕入れ係におまかせ</h4>
+              <p>
+                道具同士には「この道具を使うには、別の道具もセットで必要」という依存関係があります。
+              </p>
+              <ul>
+                <li>
+                  <strong>JavaScriptの例：</strong>React DOM
+                  を使うには、本体である React が必要
+                </li>
+                <li>
+                  <strong>Pythonの例：</strong>pandas を動かすには、裏方で支える
+                  NumPy が必要
+                </li>
+              </ul>
+
+              <p>
+                <code>pip install pandas</code
+                >と頼むと、pipはpandasだけでなく、必要なNumPyも一緒に環境へインストールしてくれます。JavaScriptでも同じように、npmがReactに必要なパッケージを揃えてくれます。
+              </p>
+
+              <p>
+                ただし、道具同士で必要なバージョンが食い違うと、仕入れ係でも解決できずエラーになることがあります。自力で合わせるのは大変ですが、今はAIが助けてくれるので本当に楽になりました。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. 最新記事（3件の箇条書きリスト） -->
+      <section class="section section-gray blog-section">
+        <div class="container">
+          <div class="blog-section-head">
+            <p class="eyebrow">Latest Articles</p>
+            <h2 class="blog-section-title">最新記事</h2>
+          </div>
+
+          <!-- ▼ 最新記事 3件（ボックス全体がSTUDIOへのリンク） -->
           <a
-            class="button button-contact"
+            class="blog-latest-box"
             href="https://megumi-lab-studio.studio.site/"
             target="_blank"
-            >ブログを読む <span>↗</span></a
+            rel="noopener noreferrer"
           >
+            <ul class="blog-latest-list">
+              <li class="blog-latest-item">
+                <time class="blog-date" datetime="2026-11-29">2026.11.29</time>
+                <span class="blog-tag tag-python">#Python</span>
+                <span class="blog-latest-title">
+                  モジュール・パッケージ・ライブラリのもやもや……
+                </span>
+              </li>
+              <li class="blog-latest-item">
+                <time class="blog-date" datetime="2026-11-28">2026.11.28</time>
+                <span class="blog-tag tag-appsheet">#AppSheet</span>
+                <span class="blog-latest-title">
+                  「Data: execute an action on a set of rows」をJavaScript
+                  で翻訳してみた！
+                </span>
+              </li>
+              <li class="blog-latest-item">
+                <time class="blog-date" datetime="2026-06-20">2026.06.20</time>
+                <span class="blog-tag tag-python">#Python</span>
+                <span class="blog-latest-title">Pythonの壁 環境構築……💦</span>
+              </li>
+            </ul>
+          </a>
+        </div>
+      </section>
+
+      <!-- STUDIOブログ全体への導線 -->
+      <section class="section content-section blog-door-section">
+        <div class="container door-card blog-door-card">
+          <div class="blog-door-copy">
+            <figure class="blog-door-cheki">
+              <div class="profile-image-wrap">
+                <img
+                  src="img/bg-about.webp"
+                  alt="デスクで作業と思索を深める女性のイラスト"
+                  class="profile-illustration"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>megumi Lab Notes</figcaption>
+            </figure>
+            <p class="eyebrow">Read All on STUDIO</p>
+            <p>すべての過去記事は、STUDIOで公開しています。</p>
+            <a
+              class="button button-contact"
+              href="https://megumi-lab-studio.studio.site/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >STUDIOへリンク<span>↗</span></a
+            >
+          </div>
         </div>
       </section>
     </main>
