@@ -5283,6 +5283,18 @@ body.theme-dev .dev-project-card::after {
   line-height: 1.95;
 }
 
+.blog-analogy {
+  margin: 24px 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--accent);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.blog-analogy > h4:first-child {
+  margin-top: 0;
+}
+
 .blog-pickup-lead {
   margin: 0 0 22px;
   color: var(--muted);
