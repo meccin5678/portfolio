@@ -5275,12 +5275,10 @@ body.theme-dev .dev-project-card::after {
   margin-bottom: 24px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background-image: linear-gradient(
-    to bottom,
-    transparent calc(2em - 1px),
-    rgba(34, 36, 38, 0.045) 2em
-  );
-  background-size: 100% 2em;
+  background-image:
+    linear-gradient(rgba(34, 36, 38, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 36, 38, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
   font-size: 1rem;
   line-height: 1.95;
 }
